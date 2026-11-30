@@ -1,0 +1,36 @@
+# 构建产物
+dist/
+build_tmp/
+*.o
+*.obj
+*.exe
+*.dll
+
+# 本地备份 / 源码快照
+*.bak
+*.bak-*
+_backup_*/
+_backup_exe/
+_backup_data/
+src-backup-*/
+*.tmp
+
+# 运行数据 / 调试产物
+history.dat
+history.bak
+history.tmp
+src.dat
+dump.bmp
+*.bmp
+*.log
+
+# 测试输出
+ui-test/
+test-output/
+_*.py
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
