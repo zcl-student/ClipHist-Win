@@ -9,6 +9,13 @@
 """
 import os, sys, subprocess, struct, shutil
 
+# GitHub Actions 的 Windows runner 默认用 cp1252 管道编码，中文 print 会抛
+# UnicodeEncodeError。这里让不可编码字符降级为 "?"，真正的 UTF-8 日志由
+# workflow 里的 PYTHONIOENCODING=utf-8 负责。
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
+
 def find_mingw():
     r"""按 MINGW_BIN → MINGW_HOME\bin → E:\mingw64\bin → PATH 的顺序找工具链。"""
     candidates = []
